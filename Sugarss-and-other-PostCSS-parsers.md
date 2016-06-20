@@ -1,4 +1,4 @@
-To enable Sugarss or other PostCss parsers, first install the plugin using the following command (replace sugarss with the name of your parser plugin):
+To enable Sugarss or [other PostCss parsers](/postcss/postcss#syntaxes), first install the plugin using the following command (replace sugarss with the name of your parser plugin):
 ```
 meteor npm install --save-dev sugarss
 ```
