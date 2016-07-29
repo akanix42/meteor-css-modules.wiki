@@ -19,6 +19,7 @@ Here is a list of the supported settings:
 
 | Property | Default Value | Available Values | Description |
 | ---      | ---           | ---              | ---         |
+| cssClassNamingConvention | { replacements: [] } | | See [cssClassNamingConvention](cssClassNamingConvention).
 | extensions | `['mss', 'm.css']` | An array of file extensions | Only the extensions included in this setting will be processed by the plugin. |
 | enableSassCompilation | `['scss', 'sass']` | An array of file extensions, or `false` | Only the extensions included in this setting will undergo Sass compilation. The extensions must also be included in the `extensions` property. |
 | enableStylusCompilation | `['styl', 'm.styl']` | An array of file extensions, or `false` | Only the extensions included in this setting will undergo Stylus compilation. The extensions must also be included in the `extensions` property. |
@@ -26,4 +27,13 @@ Here is a list of the supported settings:
 | parser | undefined | The name of your PostCSS parser, if any. | The value of this option will be `require()`d and passed to PostCSS. For more details, see [[Sugarss and other PostCSS parsers|Sugarss-and-other-PostCSS-parsers]].|
 | passthroughPaths | `[]` | An array of regular expression patterns (as strings) | Files that match any of these patterns will be passed through unchanged, for example use the following to exclude bootstrap from processing anywhere in the project: `[ 'bootstrap.css' ]`. |
 | specificArchitecture | `'web'` | Any valid archMatching string, or `false` | Allows filtering the plugin to run on a specific architecture. By default the plugin runs on 'web' (client-side) only; to enable server-side processing as well, set the value to `false`. To enable server-side and disable client-side processing, set the value to `'os'`.
- 
+
+### cssClassNamingConvention
+| Property | Default Value | Available Values | Description |
+| ---      | ---           | ---              | ---         |
+| replacements | `[]` | An array of regular expression patterns (as strings) OR an array of [regex replacement arrays](regex-replacement-array) of the form [pattern, regexOptions, replacementText = ''] ` | Text that matches these replacements will be replaced by the replacement text (or removed if there is no replacement text specified).
+Example: `"test", [ "a", "b"], ["a", "g", "_"] ]` will remove the first occurrence of test, replace the first occurrence of "a" with "b", and replace all other occurrences of "a" with "_".   |
+
+### Regex Replacement Array
+An array of one to 3 elements like so: `[pattern]` or `[pattern, replacementText]` or `[pattern, regexOptions, replacementText]`.
+Replacement text defaults to ''.
