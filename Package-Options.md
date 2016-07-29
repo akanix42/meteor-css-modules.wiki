@@ -19,7 +19,7 @@ Here is a list of the supported settings:
 
 | Property | Default Value | Available Values | Description |
 | ---      | ---           | ---              | ---         |
-| cssClassNamingConvention | { replacements: [] } | | See [cssClassNamingConvention](#cssClassNamingConvention).
+| cssClassNamingConvention | { replacements: [] } | | See [cssClassNamingConvention](#cssclassnamingconvention).
 | extensions | `['mss', 'm.css']` | An array of file extensions | Only the extensions included in this setting will be processed by the plugin. |
 | enableSassCompilation | `['scss', 'sass']` | An array of file extensions, or `false` | Only the extensions included in this setting will undergo Sass compilation. The extensions must also be included in the `extensions` property. |
 | enableStylusCompilation | `['styl', 'm.styl']` | An array of file extensions, or `false` | Only the extensions included in this setting will undergo Stylus compilation. The extensions must also be included in the `extensions` property. |
