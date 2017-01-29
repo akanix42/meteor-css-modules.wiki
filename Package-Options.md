@@ -21,7 +21,7 @@ Here is a list of the supported settings:
 | ---      | ---           | ---              | ---         |
 | cssClassNamingConvention | { replacements: [] } | | See [cssClassNamingConvention](#cssclassnamingconvention) below.
 | jsClassNamingConvention | { camelCase: false } | | See [jsClassNamingConvention](#jsclassnamingconvention) below.
-| extensions | `['mss', 'm.css']` | An array of file extensions | Only the extensions included in this setting will be processed by the plugin. |
+| extensions | `['css', mss', 'm.css']` | An array of file extensions | Only the extensions included in this setting will be processed by the plugin. |
 | enableSassCompilation | `['scss', 'sass']` | An array of file extensions, or `false` | Only the extensions included in this setting will undergo Sass compilation. The extensions must also be included in the `extensions` property. |
 | enableStylusCompilation | `['styl', 'm.styl']` | An array of file extensions, or `false` | Only the extensions included in this setting will undergo Stylus compilation. The extensions must also be included in the `extensions` property. |
 | ignorePaths | `[]` | An array of regular expression patterns (as strings) | Files that match any of these patterns will be excluded from processing, for example use the following to exclude the entire node_modules folder: `[ 'node_modules' ]`. |
