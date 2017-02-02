@@ -21,6 +21,7 @@ Here is a list of the supported settings:
 | ---      | ---           | ---              | ---         |
 | cssClassNamingConvention | { replacements: [] } | | See [cssClassNamingConvention](#cssclassnamingconvention) below.
 | jsClassNamingConvention | { camelCase: false } | | See [jsClassNamingConvention](#jsclassnamingconvention) below.
+| cache | { enableCache: true } | | See [cache](#cache) below.
 | extensions | `['css', mss', 'm.css']` | An array of file extensions | Only the extensions included in this setting will be processed by the plugin. |
 | enableSassCompilation | `['scss', 'sass']` | An array of file extensions, or `false` | Only the extensions included in this setting will undergo Sass compilation. The extensions must also be included in the `extensions` property. |
 | enableStylusCompilation | `['styl', 'm.styl']` | An array of file extensions, or `false` | Only the extensions included in this setting will undergo Stylus compilation. The extensions must also be included in the `extensions` property. |
@@ -38,6 +39,11 @@ Here is a list of the supported settings:
 | Property | Default Value | Available Values | Description |
 | ---      | ---           | ---              | ---         |
 | camelCase | false | `true` or `false` | If true the JS properties that refer to class names will be camel cased using the [camelcase npm package](https://github.com/sindresorhus/camelcase). For example, the css class `.blue-sky` will be available in javascript as the property `styles.blueSky`.    |
+
+### cache
+| Property | Default Value | Available Values | Description |
+| ---      | ---           | ---              | ---         |
+| enableCache | true| `true` or `false` | Set to false to disable caching |
 
 ### Regex Replacement Array
 An array of one to 3 elements like so: `[pattern]` or `[pattern, replacementText]` or `[pattern, regexOptions, replacementText]`.
