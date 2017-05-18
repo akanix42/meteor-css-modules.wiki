@@ -34,6 +34,7 @@ Here is a list of the supported settings:
 | Property | Default Value | Available Values | Description |
 | ---      | ---           | ---              | ---         |
 | replacements | `[]` | An array of regular expression patterns (as strings) OR an array of [regex replacement arrays](#regex-replacement-array) | Text that matches these replacements will be replaced by the replacement text (or removed if there is no replacement text specified). Example: `"test", [ "a", "b"], ["a", "g", "_"] ]` will remove the first occurrence of test, replace the first occurrence of "a" with "b", and replace all other occurrences of "a" with "_".   |
+| template | `undefined` | An es6 template string | This field allows you to customize the generated class names (e.g. the `.hello` class in `/imports/foo.css` becomes `_imports__foo__hello`. See the [Custom CSS Class Names page](https://github.com/nathantreid/meteor-css-modules/wiki/Custom-CSS-Class-Names) for more info. |
 
 ### jsClassNamingConvention
 | Property | Default Value | Available Values | Description |
