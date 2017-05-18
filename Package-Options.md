@@ -19,13 +19,15 @@ Here is a list of the supported settings:
 
 | Property | Default Value | Available Values | Description |
 | ---      | ---           | ---              | ---         |
-| cssClassNamingConvention | { replacements: [] } | | See [cssClassNamingConvention](#cssclassnamingconvention) below.
-| jsClassNamingConvention | { camelCase: false } | | See [jsClassNamingConvention](#jsclassnamingconvention) below.
-| cache | { enableCache: true } | | See [cache](#cache) below.
+| cssClassNamingConvention | `{ replacements: [] }` | | See [cssClassNamingConvention](#cssclassnamingconvention) below.
+| jsClassNamingConvention | `{ camelCase: false }` | | See [jsClassNamingConvention](#jsclassnamingconvention) below.
+| cache | `{ enableCache: true }` | | See [cache](#cache) below.
+| defaultIgnorePath | `'node_modules/.*/\(examples\|docs\|test\|tests\)/'` | A regular expression pattern (as a [string or array](https://www.npmjs.com/package/json-to-regex) | This field specifies the default ignore path, which will be combined with the `ignorePaths` below. The `includePaths` option takes precedence over this option.
 | extensions | `['css', mss', 'm.css']` | An array of file extensions | Only the extensions included in this setting will be processed by the plugin. |
 | enableSassCompilation | `['scss', 'sass']` | An array of file extensions, or `false` | Only the extensions included in this setting will undergo Sass compilation. The extensions must also be included in the `extensions` property. |
 | enableStylusCompilation | `['styl', 'm.styl']` | An array of file extensions, or `false` | Only the extensions included in this setting will undergo Stylus compilation. The extensions must also be included in the `extensions` property. |
-| ignorePaths | `[]` | An array of regular expression patterns (as strings) | Files that match any of these patterns will be excluded from processing, for example use the following to exclude the entire node_modules folder: `[ 'node_modules' ]`. |
+| ignorePaths | `[]` | An array of regular expression patterns (as [strings or arrays](https://www.npmjs.com/package/json-to-regex)) | Files that match any of these patterns will be excluded from processing, for example use the following to exclude the entire node_modules folder: `[ 'node_modules' ]`. |
+| includePaths | `[]` | An array of regular expression patterns (as [strings or arrays](https://www.npmjs.com/package/json-to-regex)) | Files that match any of these patterns will be included in processing, even if they also match an `ignorePaths` pattern. For example to include the `react-toolbox` package: `[ 'node_modules/react-toolbox' ]`. Note that all files are included by default, so if you are not using `ignorePaths` this option has no effect. |
 | parser | undefined | The name of your PostCSS parser, if any. | The value of this option will be `require()`d and passed to PostCSS. For more details, see [[Sugarss and other PostCSS parsers|Sugarss-and-other-PostCSS-parsers]].|
 | passthroughPaths | `[]` | An array of regular expression patterns (as strings) | Files that match any of these patterns will be passed through unchanged, for example use the following to exclude bootstrap from processing anywhere in the project: `[ 'bootstrap.css' ]`. |
 | specificArchitecture | `'web'` | Any valid archMatching string, or `false` | Allows filtering the plugin to run on a specific architecture. By default the plugin runs on 'web' (client-side) only; to enable server-side processing as well, set the value to `false`. To enable server-side and disable client-side processing, set the value to `'os'`.
